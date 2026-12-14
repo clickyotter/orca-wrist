@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="screen">#000000</color>
+    <color name="primary_text">#F1FFF8</color>
+    <color name="secondary_text">#A5BAB2</color>
+    <color name="mint">#7DF3C0</color>
+
+    <style name="Theme.OrcaWrist" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/screen</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:navigationBarColor">@color/screen</item>
+        <item name="android:colorAccent">@color/mint</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+</resources>

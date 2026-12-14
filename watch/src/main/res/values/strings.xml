@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orca Wrist</string>
+    <string name="test_label">BLE 测试 · 非 Orca 接入</string>
+    <string name="idle">准备测试</string>
+    <string name="idle_hint">请先在手机端开始广播</string>
+    <string name="start">开始测试</string>
+    <string name="retry">再次测试</string>
+    <string name="testing">测试中</string>
+    <string name="requesting_permission">等待授权</string>
+    <string name="nearby_permission_required">请在系统设置中允许附近设备权限</string>
+    <string name="location_permission_required">请在系统设置中允许定位权限</string>
+    <string name="scanning">正在搜索手机</string>
+    <string name="connecting">正在连接</string>
+    <string name="exchanging">正在读写</string>
+    <string name="check_code">请与手机核对\n耗时 %1$d ms</string>
+    <string name="test_failed">测试未完成</string>
+    <string name="cancelled">离开界面，已结束本轮</string>
+    <string name="timed_out">本轮超时，请确认手机正在广播</string>
+    <string name="location_off">请在系统设置中开启定位</string>
+    <string name="bluetooth_off">请打开蓝牙后再试</string>
+    <string name="bluetooth_unavailable">设备的低功耗蓝牙不可用</string>
+    <string name="scan_failed">蓝牙扫描失败</string>
+    <string name="connection_failed">蓝牙连接中断或失败</string>
+    <string name="discovery_failed">找不到测试服务或读写特征</string>
+    <string name="write_failed">发送测试请求失败</string>
+    <string name="read_failed">读取测试响应失败</string>
+    <string name="invalid_response">手机响应校验失败</string>
+</resources>

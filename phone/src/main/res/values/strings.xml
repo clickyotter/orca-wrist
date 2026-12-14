@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orca Wrist Bridge</string>
+    <string name="test_description">蓝牙测试 · 未连接 Orca</string>
+    <string name="status_stopped">测试已停止</string>
+    <string name="status_starting">正在启动蓝牙测试…</string>
+    <string name="status_ready">蓝牙广播中，等待手表请求</string>
+    <string name="status_permission">缺少蓝牙权限。请在系统设置中允许访问附近的设备。</string>
+    <string name="status_bluetooth_off">蓝牙已关闭。请打开蓝牙后再启动测试。</string>
+    <string name="status_unsupported">此手机无法发送低功耗蓝牙广播。</string>
+    <string name="status_failed">蓝牙测试遇到错误，服务已停止。请重试。</string>
+    <string name="status_timeout">蓝牙服务启动超时。请重试。</string>
+    <string name="start">启动蓝牙测试</string>
+    <string name="stop">停止蓝牙测试</string>
+    <string name="last_code">上次已应答码</string>
+    <string name="no_code">—</string>
+    <string name="answer_count">已应答 %1$d 次</string>
+    <string name="answer_time">上次应答时间 %1$s</string>
+    <string name="never">暂无</string>
+    <string name="notification_channel">蓝牙测试服务</string>
+    <string name="notification_text">蓝牙测试服务已启动。点击查看状态。</string>
+</resources>

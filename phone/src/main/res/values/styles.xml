@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#101817</color>
+    <color name="panel">#192522</color>
+    <color name="border">#334A42</color>
+    <color name="text">#F1F7F4</color>
+    <color name="muted">#AFBFB7</color>
+    <color name="mint">#9CEBC7</color>
+    <color name="on_mint">#102B22</color>
+
+    <style name="BridgeTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">@color/mint</item>
+    </style>
+</resources>

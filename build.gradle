@@ -1,0 +1,57 @@
+plugins {
+    id 'jacoco'
+    id 'com.android.application' version '8.9.2' apply false
+}
+
+jacoco.toolVersion = '0.8.13'
+subprojects {
+    apply plugin: 'jacoco'
+    jacoco.toolVersion = '0.8.13'
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+    tasks.withType(Test).configureEach {
+        testLogging { events 'passed', 'skipped', 'failed' }
+        jacoco {
+            includeNoLocationClasses = true
+            includes = ['io.github.clickyotter.orcawrist.*']
+        }
+    }
+}
+
+configure([project(':phone'), project(':watch')]) {
+    apply plugin: 'com.android.application'
+    android {
+        compileSdk 35
+        testOptions.unitTests.includeAndroidResources = true
+        defaultConfig {
+            minSdk 26
+            targetSdk 35
+            versionCode 1
+            versionName '0.1.0-probe'
+        }
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_17
+            targetCompatibility JavaVersion.VERSION_17
+        }
+    }
+    dependencies {
+        implementation project(':protocol')
+        testImplementation 'junit:junit:4.13.2'
+        testImplementation 'org.robolectric:robolectric:4.14.1'
+        testImplementation 'org.mockito:mockito-core:5.15.2'
+    }
+    tasks.withType(Test).configureEach {
+        systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+    }
+}
+
+tasks.register('coverage', JacocoReport) {
+    dependsOn ':protocol:test', ':phone:testDebugUnitTest', ':watch:testDebugUnitTest'
+    sourceDirectories.from(subprojects.collect { it.file('src/main/java') })
+    classDirectories.from('protocol/build/classes/java/main')
+    executionData.from('protocol/build/jacoco/test.exec')
+    ['phone', 'watch'].each { app ->
+        classDirectories.from("$app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes")
+        executionData.from("$app/build/outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec")
+    }
+    reports { xml.required = true }
+}
